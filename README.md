@@ -31,7 +31,7 @@ When an AI agent or smart contract receives an off-chain data payload or inferen
 3. Solution Overview
 
 PulsePoint AI addresses these challenges through a unified, modular node architecture:
-
+```
 ┌─────────────────────────────────────────────────────────────────────────┐
 │                           PULSEPOINT AI NODE                            │
 │                                                                         │
@@ -54,7 +54,7 @@ PulsePoint AI addresses these challenges through a unified, modular node archite
                                       ▼
                            Autonomous AI Agents
 
-
+```
 vLLM-Powered High-Throughput Inference: Deploys quantized Mistral-7B models with continuous batching and PagedAttention, keeping token-generation latency under $200\text{ms}$.
 
 Native x402 Micropayment Engine: Intercepts HTTP requests, issuing automated 402 Payment Required challenges settled instantly in USDC per request.
@@ -74,6 +74,7 @@ PAGE 2: TECHNICAL ARCHITECTURE & X402 PROTOCOL FLOW
 1. System Architecture & Components
 
 PulsePoint AI consists of four decoupled modules running inside a containerized node environment:
+```
 
 +-----------------------------------------------------------------------+
 |                         PULSEPOINT AI STACK                           |
@@ -97,7 +98,7 @@ PulsePoint AI consists of four decoupled modules running inside a containerized 
 |  [ Agent Client ] <--- (3) Signed Output Payload + Proof              |
 +-----------------------------------------------------------------------+
 
-
+```
 Component Breakdown
 
 vLLM Inference Core: Executes Mistral-7B-Instruct-v0.3 using CUDA-accelerated tensor parallelism, exposing OpenAI-compatible endpoints locally.
@@ -109,6 +110,7 @@ x402 Payment Guard: Middleware parsing the HTTP X-PAYMENT header. It validates t
 Cryptographic Signing Engine: Generates an ECDSA signature over the hashed response tuple $H(\text{Prompt} \parallel \text{Inference} \parallel \text{Timestamp})$ using the node's private key.
 
 2. End-to-End Request & Settlement Lifecycle
+```
 
 Agent                        PulsePoint Node                 Settlement Rail
   │                                 │                               │
@@ -129,16 +131,16 @@ Agent                        PulsePoint Node                 Settlement Rail
   │                                 │                               │
   │◄───── 6. 200 OK + Payload ──────┤                               │
   │       (Signed Signal Output)    │                               │
-
+```
 
 3. Cryptographic Verification Standard
 
 To ensure compatibility with Telegraph Ports and smart contract callers, every payload includes a verification block:
-
+```
 $$\text{Digest} = \text{keccak256}(\text{abi.encodePacked}(\text{prompt}, \text{result}, \text{timestamp}, \text{minerAddress}))$$
-
+```
 Example JSON Payload Output
-
+```
 {
   "status": "success",
   "data": {
@@ -157,7 +159,7 @@ Example JSON Payload Output
   }
 }
 
-
+```
 PAGE 3: DEPLOYMENT, API SPECIFICATION & ROADMAP
 
 1. Quickstart & Deployment Guide
@@ -173,39 +175,39 @@ Node.js v18+ and Python 3.10+
 Ethers.js / Web3 connectivity to Arbitrum or Telegraph Testnet
 
 Step 1: Clone Repository & Install Dependencies
-
+```
 git clone https://github.com/your-username/pulsepoint-ai.git
 cd pulsepoint-ai
 npm install
 pip install vllm torch
-
+```
 
 Step 2: Configure Environment Variables
 
 Create a .env file in the project root:
-
+```
 PORT=3000
 VLLM_HOST=http://localhost:8000
 MINER_PRIVATE_KEY=0xYOUR_MINER_PRIVATE_KEY
 PAYMENT_ASSET=USDC
 PAYMENT_AMOUNT_USDC=0.001
 SETTLEMENT_CHAIN_ID=42161
-
+```
 
 Step 3: Launch Local vLLM Inference Engine
-
+```
 python3 -m vllm.entrypoints.openai.api_server \
     --model mistralai/Mistral-7B-Instruct-v0.3 \
     --quantization awq \
     --gpu-memory-utilization 0.85 \
     --port 8000
-
+```
 
 Step 4: Start PulsePoint x402 Node Middleware
-
+```
 npm run start
 
-
+```
 2. API Reference Specification
 
 Endpoint: POST /v1/inference
@@ -217,7 +219,7 @@ Content-Type: application/json
 X-PAYMENT: <x402-payment-proof-token> (Optional on initial handshake)
 
 Request Body
-
+```
 {
   "prompt": "Analyze real-time grid metrics and return risk coefficient.",
   "include_telemetry": true
@@ -239,7 +241,7 @@ Response (402 Payment Required)
     }
   }
 }
-
+```
 
 3. Protocol Alignment & Value Flywheel ($Machina)
 
@@ -250,7 +252,7 @@ Agent Demand: Autonomous agents query PulsePoint AI for real-time DePIN and LLM 
 x402 Settlement: Micro-fees collected in USDC are routed into Telegraph protocol smart contracts.
 
 $Machina Automated Buy Pressure: Real usage generates protocol revenue, automatically capturing value for the native $Machina token and distributing yield back to high-performing node operators.
-
+```
 ┌─────────────────┐       USDC       ┌──────────────────┐
 │  Agent Demand   │ ───────────────► │ PulsePoint Node  │
 └─────────────────┘                  └────────┬─────────┘
@@ -260,7 +262,7 @@ $Machina Automated Buy Pressure: Real usage generates protocol revenue, automati
 │  $Machina Token │ ◄─────────────── │ Telegraph Engine │
 └─────────────────┘                  └──────────────────┘
 
-
+```
 4. Hackathon Milestones & Production Roadmap
 
 [x] Phase 1 (Hackathon): Deploy vLLM Mistral-7B runner with x402 payment validation and cryptographic output signing.
