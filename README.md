@@ -8,9 +8,9 @@ PAGE 1: EXECUTIVE OVERVIEW & CORE VALUE PROPOSITION
 
 1. Executive Summary
 
-PulsePoint AI is an autonomous, production-ready DePIN Intelligence and Inference Node built specifically for the Telegraph Protocol ecosystem. It bridges the gap between raw physical-world telemetry, high-performance open-source LLM inference (Mistral-7B via vLLM), and autonomous AI agents acting on decentralized networks.
+Omninode x402 is an autonomous, production-ready DePIN Intelligence and Inference Node built specifically for the Telegraph Protocol ecosystem. It bridges the gap between raw physical-world telemetry, high-performance open-source LLM inference (Mistral-7B via vLLM), and autonomous AI agents acting on decentralized networks.
 
-By wrapping continuous GPU-accelerated inference and real-time data streams in an x402 HTTP payment layer, PulsePoint AI allows autonomous agents to query physical and digital intelligence, settle micro-transactions instantly in stablecoins (USDC), and receive cryptographically signed responses for verifiable on-chain execution.
+By wrapping continuous GPU-accelerated inference and real-time data streams in an x402 HTTP payment layer, Omninode x402 allows autonomous agents to query physical and digital intelligence, settle micro-transactions instantly in stablecoins (USDC), and receive cryptographically signed responses for verifiable on-chain execution.
 
 2. Problem Statement
 
@@ -30,10 +30,10 @@ When an AI agent or smart contract receives an off-chain data payload or inferen
 
 3. Solution Overview
 
-PulsePoint AI addresses these challenges through a unified, modular node architecture:
+Omninode x402 addresses these challenges through a unified, modular node architecture:
 ```
 ┌─────────────────────────────────────────────────────────────────────────┐
-│                           PULSEPOINT AI NODE                            │
+│                           Omninode x402 NODE                            │
 │                                                                         │
 │   ┌─────────────────────┐   ┌─────────────────────┐   ┌─────────────┐   │
 │   │  vLLM Mistral-7B    │   │  DePIN Telemetry    │   │ Cryptographic│   │
@@ -73,11 +73,11 @@ PAGE 2: TECHNICAL ARCHITECTURE & X402 PROTOCOL FLOW
 
 1. System Architecture & Components
 
-PulsePoint AI consists of four decoupled modules running inside a containerized node environment:
+Omninode x402 consists of four decoupled modules running inside a containerized node environment:
 ```
 
 +-----------------------------------------------------------------------+
-|                         PULSEPOINT AI STACK                           |
+|                         Omninode x402 STACK                           |
 |                                                                       |
 |  [ Agent Client ] ---> (1) HTTP POST Request                          |
 |                             |                                         |
@@ -245,9 +245,9 @@ Response (402 Payment Required)
 
 3. Protocol Alignment & Value Flywheel ($Machina)
 
-PulsePoint AI directly strengthens the Telegraph Protocol economic loop:
+Omninode x402 directly strengthens the Telegraph Protocol economic loop:
 
-Agent Demand: Autonomous agents query PulsePoint AI for real-time DePIN and LLM signals.
+Agent Demand: Autonomous agents query Omninode x402 for real-time DePIN and LLM signals.
 
 x402 Settlement: Micro-fees collected in USDC are routed into Telegraph protocol smart contracts.
 
@@ -273,6 +273,6 @@ $Machina Automated Buy Pressure: Real usage generates protocol revenue, automati
 
 License: MIT
 
-Author: PulsePoint AI Hackathon Team
+Author: Omninode x402 Hackathon Team
 
 Telegraph Protocol Season I Submission
